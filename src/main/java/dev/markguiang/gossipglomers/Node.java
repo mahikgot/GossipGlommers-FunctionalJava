@@ -2,9 +2,7 @@ package dev.markguiang.gossipglomers;
 
 import dev.markguiang.gossipglomers.message.Body;
 import dev.markguiang.gossipglomers.message.Message;
-import io.vavr.collection.Stream;
 import io.vavr.control.Either;
-import io.vavr.control.Try;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
@@ -40,7 +38,7 @@ public final class Node {
   }
 
   public void listen() {
-    os.receiveMessages().forEach(this::handle);
+        os.receiveMessages().forEach(this::handle);
   }
 
   @FunctionalInterface

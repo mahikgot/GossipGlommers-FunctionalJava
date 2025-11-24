@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.ObjectMapper;
 
 import java.util.Scanner;
-import java.util.function.Function;
 
 @Component
 public class Outside {
