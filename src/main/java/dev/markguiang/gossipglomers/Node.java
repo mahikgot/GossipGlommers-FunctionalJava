@@ -1,6 +1,7 @@
 package dev.markguiang.gossipglomers;
 
 import dev.markguiang.gossipglomers.handler.Echo;
+import dev.markguiang.gossipglomers.handler.Init;
 import dev.markguiang.gossipglomers.message.Body;
 import dev.markguiang.gossipglomers.message.Message;
 import io.vavr.control.Either;
@@ -22,25 +23,28 @@ public final class Node {
     this.os = os;
   }
 
+  // TODO create errorHandler for peekLeft and default case
+  // TODO dont instantiate handlers on request, make dispatcher
   private void handle(Either<String, Message> either) {
     Thread.ofVirtual()
         .start(
             () -> {
               either
-                  .peekLeft(System.out::println)
+                  .peekLeft((_) -> System.out.println("not a request"))
                   .peek(
                       message -> {
                         switch (message.body()) {
-                          case Body.EchoRequest e -> new Echo().handle(message, os);
-                          default -> System.out.println("Not a request");
+                          case Body.EchoRequest _ -> new Echo().handle(message, os);
+                          case Body.InitRequest _ -> new Init().handle(message, os);
+                          case Body.Response response -> {
+                            System.out.println("not a request");
+                          }
                         }
                       });
             });
   }
 
   public void listen() {
-        os.receiveMessages().forEach(this::handle);
+    os.receiveMessages().forEach(this::handle);
   }
-
-
 }

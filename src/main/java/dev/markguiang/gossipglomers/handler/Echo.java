@@ -9,7 +9,7 @@ import static io.vavr.API.Case;
 import static io.vavr.API.Match;
 import static io.vavr.Predicates.instanceOf;
 
-public class Echo implements Handler {
+public final class Echo implements Handler {
   @Override
   public void handle(Message message, Outside outside) {
     outside.fireAndForget(

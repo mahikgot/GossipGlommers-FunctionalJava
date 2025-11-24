@@ -23,6 +23,7 @@ public class Outside {
     oj.writeValue(System.out, message);
   }
 
+  // TODO make sure not null and body is not null
   public Stream<Either<String, Message>> receiveMessages() {
     return Stream.continually(
         () ->
