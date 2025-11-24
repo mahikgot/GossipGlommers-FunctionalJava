@@ -19,11 +19,11 @@ public class Outside {
     this.s = s;
   }
 
-  void fireAndForget(Message message) {
+  public void fireAndForget(Message message) {
     oj.writeValue(System.out, message);
   }
 
-  Stream<Either<String, Message>> receiveMessages() {
+  public Stream<Either<String, Message>> receiveMessages() {
     return Stream.continually(
         () ->
             Try.of(s::nextLine)

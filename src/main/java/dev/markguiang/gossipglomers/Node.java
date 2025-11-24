@@ -1,5 +1,6 @@
 package dev.markguiang.gossipglomers;
 
+import dev.markguiang.gossipglomers.handler.Echo;
 import dev.markguiang.gossipglomers.message.Body;
 import dev.markguiang.gossipglomers.message.Message;
 import io.vavr.control.Either;
@@ -41,8 +42,5 @@ public final class Node {
         os.receiveMessages().forEach(this::handle);
   }
 
-  @FunctionalInterface
-  public interface Handler {
-    void handle(Message message, Outside outside);
-  }
+
 }
