@@ -3,6 +3,8 @@ package dev.markguiang.gossipglomers;
 import dev.markguiang.gossipglomers.handler.Echo;
 import dev.markguiang.gossipglomers.handler.Init;
 import dev.markguiang.gossipglomers.message.Body;
+import dev.markguiang.gossipglomers.message.EchoBody;
+import dev.markguiang.gossipglomers.message.InitBody;
 import dev.markguiang.gossipglomers.message.Message;
 import io.vavr.control.Either;
 import org.springframework.stereotype.Component;
@@ -34,8 +36,8 @@ public final class Node {
                   .peek(
                       message -> {
                         switch (message.body()) {
-                          case Body.EchoRequest _ -> new Echo().handle(message, os);
-                          case Body.InitRequest _ -> new Init().handle(message, os);
+                          case EchoBody.Request _ -> new Echo().handle(message, os);
+                          case InitBody.Request _ -> new Init().handle(message, os);
                           case Body.Response response -> {
                             System.out.println("not a request");
                           }

@@ -1,7 +1,7 @@
 package dev.markguiang.gossipglomers.handler;
 
 import dev.markguiang.gossipglomers.Outside;
-import dev.markguiang.gossipglomers.message.Body;
+import dev.markguiang.gossipglomers.message.InitBody;
 import dev.markguiang.gossipglomers.message.Message;
 
 import static io.vavr.API.$;
@@ -16,9 +16,9 @@ public final class Init implements Handler {
         Match(message.body())
             .of(
                 Case(
-                    $(instanceOf(Body.InitRequest.class)),
+                    $(instanceOf(InitBody.Request.class)),
                     (ir) ->
                         new Message(
-                            message.dest(), message.src(), Body.initResponse(ir.msg_id())))));
+                            message.dest(), message.src(), InitBody.createResponse(ir.msg_id())))));
   }
 }

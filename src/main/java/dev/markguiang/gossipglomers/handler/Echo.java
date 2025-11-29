@@ -1,7 +1,7 @@
 package dev.markguiang.gossipglomers.handler;
 
 import dev.markguiang.gossipglomers.Outside;
-import dev.markguiang.gossipglomers.message.Body;
+import dev.markguiang.gossipglomers.message.EchoBody;
 import dev.markguiang.gossipglomers.message.Message;
 
 import static io.vavr.API.$;
@@ -16,12 +16,12 @@ public final class Echo implements Handler {
         Match(message.body())
             .of(
                 Case(
-                    $(instanceOf(Body.EchoRequest.class)),
+                    $(instanceOf(EchoBody.Request.class)),
                     er ->
                         new Message(
                             message.dest(),
                             message.src(),
-                            Body.echoResponse(er.echo(), er.msg_id())))) // no msg_id input
+                            EchoBody.createResponse(er.echo(), er.msg_id())))) // no msg_id input
         );
   }
 }
